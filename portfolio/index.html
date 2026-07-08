@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dennis Ochieng — Premium Futuristic Portfolio</title>
+  <meta name="description" content="Dennis Ochieng — Software Engineer. Full Stack • Backend • AI • Cloud. Building premium digital products with performance-first engineering." />
+
+  <meta property="og:title" content="Dennis Ochieng — Premium Futuristic Portfolio" />
+  <meta property="og:description" content="Full Stack, Backend, AI, Cloud engineering. Premium glassmorphism, interactive Three.js background, GSAP motion, and buttery smooth scrolling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="assets/images/og-card.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dennis Ochieng — Premium Futuristic Portfolio" />
+  <meta name="twitter:description" content="Full Stack, Backend, AI, Cloud engineering with premium interactive UI." />
+
+  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Page theme meta -->
+  <meta name="theme-color" content="#020617" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dennis Ochieng",
+    "jobTitle": "Software Engineer",
+    "url": "https://example.com",
+    "sameAs": [
+      "https://github.com/jamell47",
+      "https://linkedin.com/in/Dennis Ochieng",
+      "https://x.com/yourusername"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-brand">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <h1 class="loader-title">Dennis Ochieng</h1>
+      <div class="loader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+      <p class="loader-sub">Initializing premium experience…</p>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor cursor--outer" aria-hidden="true"></div>
+  <div class="cursor cursor--inner" aria-hidden="true"></div>
+
+  <!-- Three.js background mounts -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient layers -->
+  <div class="gradient-bg" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="site-header" role="banner">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Go to Home">
+        Dennis<span class="brand-dot">.</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="mobileNav">
+        <li><a class="nav-link" href="#home" data-section="home">Home</a></li>
+        <li><a class="nav-link" href="#about" data-section="about">About</a></li>
+        <li><a class="nav-link" href="#skills" data-section="skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+        <li><a class="nav-link" href="#experience" data-section="experience">Experience</a></li>
+        <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a class="btn btn--glow" href="#projects">
+          View Projects
+        </a>
+        <a class="btn btn--ghost" href="#contact">
+          Hire Me
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main id="main" role="main">
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hero-badge reveal">
+            <span class="badge-icon" aria-hidden="true"></span>
+            <span class="badge-text">Available for Opportunities</span>
+          </div>
+
+          <h2 class="hero-kicker reveal">Hello, I'm</h2>
+
+          <h1 class="hero-title reveal">Dennis Ochieng</h1>
+
+          <div class="hero-typing reveal" aria-label="Animated roles">
+            <span class="typing-label">Role:</span>
+            <span class="typing-window">
+              <span class="typing-caret" aria-hidden="true"></span>
+              <span id="typing" class="typing-text" aria-live="polite"></span>
+            </span>
+          </div>
+
+          <p class="hero-description reveal">
+            I design and engineer scalable web applications, cloud systems, and AI-powered products—turning ambitious ideas into premium digital experiences.
+          </p>
+
+          <div class="hero-actions reveal" role="group" aria-label="Primary actions">
+            <a class="btn btn--glow btn--ripple" href="#projects">
+              View Projects
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a class="btn btn--ghost btn--ripple" href="#contact">
+              Let's Talk
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            </a>
+            <button class="btn btn--linkish btn--ripple" type="button" id="resumeBtn" aria-label="Download resume">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              Download Resume
+            </button>
+          </div>
+
+          <div class="hero-stats reveal" role="list" aria-label="Highlights">
+            <div class="stat" role="listitem">
+              <div class="stat-value counter" data-target="50">0</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat-value counter" data-target="25">0</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat-value counter" data-target="7">0</div>
+              <div class="stat-label">Years Learning</div>
+            </div>
+          </div>
+
+          <div class="hero-logos reveal" aria-label="Quick tech badges">
+            <span class="chip"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+            <span class="chip"><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node</span>
+            <span class="chip"><i class="fa-solid fa-brain" aria-hidden="true"></i> AI</span>
+            <span class="chip"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="profile-wrap reveal">
+            <div class="profile-rotate-border" aria-hidden="true"></div>
+            <div class="profile-card" data-tilt>
+              <div class="profile-glass">
+                <div class="profile-image">
+<img loading="lazy" src="../images/profile.jpg" alt="Dennis Ochieng profile" width="420" height="420" />
+                </div>
+                <div class="profile-meta">
+                  <div class="meta-row">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>Global • Remote</span>
+                  </div>
+                  <div class="meta-row">
+                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                    <span>Performance-first • Premium UI</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="scroll-indicator" aria-hidden="true">
+              <span class="scroll-indicator-dot"></span>
+              <span class="scroll-indicator-text">Scroll</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating micro particles -->
+      <div class="hero-particles" aria-hidden="true">
+        <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-label="About">
+      <div class="section-head">
+        <h2 class="section-title reveal">About</h2>
+        <p class="section-sub reveal">Three premium perspectives — crafted for recruiters, founders, and engineers.</p>
+      </div>
+
+      <div class="container grid-3">
+        <article class="glass-card reveal glass-card--lift" aria-label="Who I Am">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><span class="card-idx">01</span> Who I Am</h3>
+          <p>
+            I’m a Software Engineer focused on high-performance product engineering: crisp UI, reliable APIs, scalable architecture, and intelligent automation.
+          </p>
+          <ul class="bullets">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Frontend systems & design engineering</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Backend reliability & data modeling</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> AI integration & applied ML</li>
+          </ul>
+        </article>
+
+        <article class="glass-card reveal glass-card--lift" aria-label="Mission">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><span class="card-idx">02</span> Mission</h3>
+          <p>
+            Build technology that improves lives and accelerates teams—through clean, secure, maintainable systems that stay fast under pressure.
+          </p>
+          <ul class="bullets">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Performance & accessibility by default</li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Premium UX with real engineering discipline</li>
+          </ul>
+        </article>
+
+        <article class="glass-card reveal glass-card--lift" aria-label="Vision">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><span class="card-idx">03</span> Vision</h3>
+          <p>
+            Become a world-class engineer contributing to products that meaningfully shape the future—where design, motion, and systems engineering converge.
+          </p>
+          <div class="vision-metric" aria-label="Progress metric">
+            <div class="metric-ring" aria-hidden="true"></div>
+            <div class="metric-value">
+              <span class="counter" data-target="99">0</span>
+              <span class="metric-suffix">%</span>
+            </div>
+            <div class="metric-label">Craft Focus</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section" aria-label="Skills">
+      <div class="section-head">
+        <h2 class="section-title reveal">Skills</h2>
+        <p class="section-sub reveal">Progress bars, counters, and categories—engineered for clarity and impact.</p>
+      </div>
+
+      <div class="container skills-wrap">
+        <div class="skills-categories reveal">
+          <div class="skill-category" data-skillbar="frontend">
+            <h3><i class="fa-solid fa-globe" aria-hidden="true"></i> Frontend</h3>
+            <div class="skillbar">
+              <div class="skillbar-label">UI Systems</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
+                <span class="fill" style="--p:92%"></span>
+              </div>
+            </div>
+            <div class="skillbar">
+              <div class="skillbar-label">Performance</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
+                <span class="fill" style="--p:88%"></span>
+              </div>
+            </div>
+            <div class="pill-row" aria-label="Frontend skills">
+              <span class="pill">HTML5</span>
+              <span class="pill">CSS3</span>
+              <span class="pill">Vanilla JS</span>
+              <span class="pill">Motion (GSAP)</span>
+              <span class="pill">Accessibility</span>
+            </div>
+          </div>
+
+          <div class="skill-category" data-skillbar="backend">
+            <h3><i class="fa-solid fa-server" aria-hidden="true"></i> Backend</h3>
+            <div class="skillbar">
+              <div class="skillbar-label">APIs & Architecture</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
+                <span class="fill" style="--p:90%"></span>
+              </div>
+            </div>
+            <div class="skillbar">
+              <div class="skillbar-label">Data & Reliability</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86">
+                <span class="fill" style="--p:86%"></span>
+              </div>
+            </div>
+            <div class="pill-row" aria-label="Backend skills">
+              <span class="pill">Node.js</span>
+              <span class="pill">Auth</span>
+              <span class="pill">REST</span>
+              <span class="pill">SQL</span>
+              <span class="pill">Prisma</span>
+            </div>
+          </div>
+
+          <div class="skill-category" data-skillbar="mobile">
+            <h3><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Mobile</h3>
+            <div class="skillbar">
+              <div class="skillbar-label">Cross-Platform</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82">
+                <span class="fill" style="--p:82%"></span>
+              </div>
+            </div>
+            <div class="skillbar">
+              <div class="skillbar-label">UX Implementation</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78">
+                <span class="fill" style="--p:78%"></span>
+              </div>
+            </div>
+            <div class="pill-row" aria-label="Mobile skills">
+              <span class="pill">React Native</span>
+              <span class="pill">Expo</span>
+              <span class="pill">Android</span>
+              <span class="pill">Performance Tuning</span>
+            </div>
+          </div>
+
+          <div class="skill-category" data-skillbar="cloud">
+            <h3><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Cloud</h3>
+            <div class="skillbar">
+              <div class="skillbar-label">Deployments</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84">
+                <span class="fill" style="--p:84%"></span>
+              </div>
+            </div>
+            <div class="skillbar">
+              <div class="skillbar-label">Scalable Systems</div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87">
+                <span class="fill" style="--p:87%"></span>
+              </div>
+            </div>
+            <div class="pill-row" aria-label="Cloud skills">
+              <span class="pill">Cloud APIs</span>
+              <span class="pill">CI/CD</span>
+              <span class="pill">Docker</span>
+              <span class="pill">Security</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="skills-side reveal" aria-label="Skill summary">
+          <div class="side-card">
+            <h3>Skill Snapshot</h3>
+            <div class="snapshot-grid">
+              <div class="snap">
+                <div class="snap-val counter" data-target="12">0</div>
+                <div class="snap-label">Cert Modules</div>
+              </div>
+              <div class="snap">
+                <div class="snap-val counter" data-target="40">0</div>
+                <div class="snap-label">Components Built</div>
+              </div>
+              <div class="snap">
+                <div class="snap-val counter" data-target="18">0</div>
+                <div class="snap-label">API Integrations</div>
+              </div>
+              <div class="snap">
+                <div class="snap-val counter" data-target="9">0</div>
+                <div class="snap-label">AI Features</div>
+              </div>
+            </div>
+            <div class="side-note">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span>Crafted with smooth motion & strict performance discipline.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section" aria-label="Projects">
+      <div class="section-head">
+        <h2 class="section-title reveal">Projects</h2>
+        <p class="section-sub reveal">Premium showcases with interactive tilt, image zoom, and moving light reflections.</p>
+      </div>
+
+      <div class="container">
+        <div class="projects-toolbar reveal" role="region" aria-label="Project filters">
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="ai" role="tab">AI</button>
+            <button class="filter-btn" type="button" data-filter="web" role="tab">Web</button>
+            <button class="filter-btn" type="button" data-filter="mobile" role="tab">Mobile</button>
+            <button class="filter-btn" type="button" data-filter="cloud" role="tab">Cloud</button>
+          </div>
+          <div class="projects-meta" aria-label="Project count">
+            <span class="projects-count" id="projectsCount">0</span> items
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card reveal" data-project data-tags="ai web" data-title="AI Commerce Platform" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1556761175-b413da4b65a6?auto=format&fit=crop&w=1600&q=80" alt="AI Commerce dashboard on a laptop with blue UI" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">AI Commerce Platform</h3>
+                <span class="project-pill"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> AI</span>
+              </div>
+              <p class="project-desc">An AI-powered ecommerce platform that brings realtime decisions to every step of the buying journey. The dashboard supports inventory-aware recommendations, dynamic search ranking, and smart merchandising designed for speed and accuracy. Built with React for a responsive operator UI, Node.js + Express for secure APIs, and Prisma with MySQL for consistent data modeling. The system layers AI inference on top of transactional workflows, enabling personalization without sacrificing latency or reliability. A modern foundation for premium online shopping experiences.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>React</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>MySQL</span><span>AI</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for AI Commerce Platform" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for AI Commerce Platform" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+
+          <article class="project-card reveal" data-project data-tags="mobile" data-title="Mobile Shopping App" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80" alt="Person holding a smartphone displaying a modern ecommerce application" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Mobile Shopping App</h3>
+                <span class="project-pill"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Mobile</span>
+              </div>
+              <p class="project-desc">A premium mobile commerce experience designed for speed, clarity, and confident buying. The app uses a polished shopping UI with smooth interactions, fast navigation, and offline-friendly browsing patterns. It connects to a REST API for catalog, cart, and checkout flows, keeping the client responsive while business logic stays secure on the server. Built with React Native + Expo for high-quality cross-platform delivery, powered by TypeScript for safer refactors, and engineered to scale as product catalogs grow.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>React Native</span><span>Expo</span><span>TypeScript</span><span>REST API</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for Mobile Shopping App" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for Mobile Shopping App" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+
+          <article class="project-card reveal" data-project data-tags="cloud" data-title="Cloud Infrastructure" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1581092334491-9f5b7a8c5c3e?auto=format&fit=crop&w=1600&q=80" alt="Modern server racks with blue lighting in a data center" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Cloud Infrastructure</h3>
+                <span class="project-pill"><i class="fa-solid fa-server" aria-hidden="true"></i> Cloud</span>
+              </div>
+              <p class="project-desc">A production-ready cloud stack focused on predictable performance, secure deployments, and fast iteration. This infrastructure provisions containerized services with Docker, runs enterprise-grade workloads on AWS, and uses Nginx as a hardened edge proxy for routing, caching, and TLS termination. On top of a Linux foundation, the system includes automated CI/CD pipelines to validate builds, run tests, and ship updates safely. Designed for teams that need reliability under load, clean observability hooks, and a deployment flow that scales with growing application complexity.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>Docker</span><span>AWS</span><span>Nginx</span><span>Linux</span><span>CI/CD</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for Cloud Infrastructure" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for Cloud Infrastructure" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+
+          <article class="project-card reveal" data-project data-tags="ai web" data-title="Artificial Intelligence Assistant" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc4d6a?auto=format&fit=crop&w=1600&q=80" alt="Futuristic AI robot with holographic interface and blue neon lighting" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Artificial Intelligence Assistant</h3>
+                <span class="project-pill"><i class="fa-solid fa-brain" aria-hidden="true"></i> AI</span>
+              </div>
+              <p class="project-desc">A futuristic assistant that turns natural prompts into actionable outputs with reliable ML pipelines and safe API integration. Built with Python, the assistant uses TensorFlow models to support classification and intelligent response patterns, while the OpenAI API powers high-quality reasoning and conversational flows. The system emphasizes structured results, controllable behavior, and prompt/response handling designed for real-world usage. With Machine Learning as a core layer, it can evolve across datasets and product requirements—delivering an AI experience that feels fast, consistent, and genuinely helpful.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>Python</span><span>TensorFlow</span><span>OpenAI API</span><span>Machine Learning</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for Artificial Intelligence Assistant" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for Artificial Intelligence Assistant" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+
+          <article class="project-card reveal" data-project data-tags="web ai" data-title="Cybersecurity Dashboard" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1551292432-7f4f9bd8a4e5?auto=format&fit=crop&w=1600&q=80" alt="Cybersecurity monitoring dashboard with glowing blue security graphics" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Cybersecurity Dashboard</h3>
+                <span class="project-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Security</span>
+              </div>
+              <p class="project-desc">A monitoring-first cybersecurity dashboard that helps teams respond faster to threats and anomalies. The platform provides real-time visibility into authentication events, session activity, and token validation flows—backed by secure encryption practices and disciplined API design. Implemented with Node.js on the backend, it includes JWT-based identity, OAuth-compatible authorization patterns, and defensive handling to reduce attack surface. The result is a security operations experience that feels actionable: alerts are contextual, integrations stay consistent, and sensitive data remains protected throughout the request lifecycle.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>Node.js</span><span>Security</span><span>Encryption</span><span>JWT</span><span>OAuth</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for Cybersecurity Dashboard" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for Cybersecurity Dashboard" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+
+          <article class="project-card reveal" data-project data-tags="web ai" data-title="Financial Analytics Platform" data-link="#">
+            <div class="project-media" aria-hidden="true">
+              <img loading="lazy" class="project-img" src="https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=1600&q=80" alt="Financial trading dashboard with charts, graphs, and analytics" width="800" height="520" />
+              <div class="project-reflection"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <h3 class="project-title">Financial Analytics Platform</h3>
+                <span class="project-pill"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Analytics</span>
+              </div>
+              <p class="project-desc">A modern financial analytics platform built for traders and analysts who need clarity under pressure. The UI delivers real-time charts, performance graphs, and structured insights that summarize market movement in seconds. On the backend, Express exposes secure endpoints for analytics queries, while PostgreSQL provides dependable storage for time-series and derived metrics. Frontend components use Chart.js to visualize trends with responsive, interactive dashboards. The platform is engineered for extensibility—so new analytics modules can be added without redesigning the entire system—turning raw data into actionable business intelligence.</p>
+              <div class="project-tags" aria-label="Technology tags">
+                <span>JavaScript</span><span>Chart.js</span><span>PostgreSQL</span><span>Express</span><span>Analytics</span>
+              </div>
+              <div class="project-actions">
+                <a class="btn btn--small btn--glow" href="#" aria-label="GitHub for Financial Analytics Platform" data-action="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="btn btn--small btn--ghost" href="#" aria-label="Live demo for Financial Analytics Platform" data-action="live"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+              </div>
+            </div>
+            <div class="project-glow" aria-hidden="true"></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section" aria-label="Experience">
+      <div class="section-head">
+        <h2 class="section-title reveal">Experience</h2>
+        <p class="section-sub reveal">A vertical timeline with glowing milestones and scroll-triggered reveals.</p>
+      </div>
+
+      <div class="container timeline" role="list">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item reveal" role="listitem">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-year">2026</div>
+            <h3>AI Commerce Systems & Cloud Engineering</h3>
+            <p>Building AI-powered commerce platforms, scalable cloud systems, and enterprise-grade APIs focused on reliability and performance.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" role="listitem">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-year">2025</div>
+            <h3>Scalable Backend & Mobile Experiences</h3>
+            <p>Focused on backend architecture, cloud deployment, and premium mobile UI experiences with optimized performance.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" role="listitem">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-card">
+            <div class="timeline-year">2024</div>
+            <h3>Full-Stack Product Engineering</h3>
+            <p>Started developing full-stack applications using modern JavaScript technologies, integrating APIs, and crafting responsive interfaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section" aria-label="Certifications">
+      <div class="section-head">
+        <h2 class="section-title reveal">Certifications</h2>
+        <p class="section-sub reveal">Premium learning milestones with real-world relevance.</p>
+      </div>
+
+      <div class="container grid-3">
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-certificate" aria-hidden="true"></i> Cloud Architecture</h3>
+          <p>Designing scalable services, secure deployments, and maintainable system patterns.</p>
+          <div class="card-footer">
+            <span class="small">Issued: 2026</span>
+            <span class="small chip--mini"><i class="fa-solid fa-award" aria-hidden="true"></i> Verified</span>
+          </div>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-robot" aria-hidden="true"></i> AI Integration</h3>
+          <p>Applied ML and AI workflows with structured outputs, reliable triggers, and safe APIs.</p>
+          <div class="card-footer">
+            <span class="small">Issued: 2025</span>
+            <span class="small chip--mini"><i class="fa-solid fa-award" aria-hidden="true"></i> Verified</span>
+          </div>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Secure API Engineering</h3>
+          <p>Auth, validation, threat-aware design, and observability for production systems.</p>
+          <div class="card-footer">
+            <span class="small">Issued: 2024</span>
+            <span class="small chip--mini"><i class="fa-solid fa-award" aria-hidden="true"></i> Verified</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section" aria-label="Services">
+      <div class="section-head">
+        <h2 class="section-title reveal">Services</h2>
+        <p class="section-sub reveal">What I build for teams who care about quality.</p>
+      </div>
+
+      <div class="container grid-3">
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Frontend Development</h3>
+          <p>Premium UI, glassmorphism, advanced motion, and accessibility-ready engineering.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Backend Development</h3>
+          <p>Secure APIs, scalable architecture, clean data models, and production reliability.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Mobile Apps</h3>
+          <p>Cross-platform UX, performance optimization, and seamless integrations.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud Solutions</h3>
+          <p>Deployments, observability, scalable systems, and secure workflows.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-brain" aria-hidden="true"></i> AI Integration</h3>
+          <p>Applied AI features and workflows designed to be reliable, safe, and measurable.</p>
+        </article>
+        <article class="glass-card reveal">
+          <div class="card-border" aria-hidden="true"></div>
+          <h3><i class="fa-solid fa-code" aria-hidden="true"></i> API Development</h3>
+          <p>From contracts to integrations—clean endpoints, validation, and performance tuning.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section" aria-label="Testimonials">
+      <div class="section-head">
+        <h2 class="section-title reveal">Testimonials</h2>
+        <p class="section-sub reveal">Motion-enhanced slider with autoplay and premium glass cards.</p>
+      </div>
+
+      <div class="container testimonial">
+        <button class="icon-btn" type="button" id="tPrev" aria-label="Previous testimonial">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="testimonial-track" id="testimonialTrack" aria-live="polite">
+          <article class="testimonial-card is-active glass-card reveal">
+            <div class="card-border" aria-hidden="true"></div>
+            <p class="quote">“Dennis delivered a premium UI with real performance engineering. The motion feels effortless and the app remains fast under load.”</p>
+            <div class="who">
+              <img loading="lazy" src="assets/images/avatar-1.jpg" alt="Reviewer avatar" width="56" height="56" />
+              <div>
+                <div class="name">Product Lead</div>
+                <div class="role">Startup Founder</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card reveal">
+            <div class="card-border" aria-hidden="true"></div>
+            <p class="quote">“Excellent backend architecture and clean integrations. Communication was clear and delivery was exactly on target.”</p>
+            <div class="who">
+              <img loading="lazy" src="assets/images/avatar-2.jpg" alt="Reviewer avatar" width="56" height="56" />
+              <div>
+                <div class="name">Engineering Manager</div>
+                <div class="role">CTO Office</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card reveal">
+            <div class="card-border" aria-hidden="true"></div>
+            <p class="quote">“The UI polish is world-class. The GSAP/interaction patterns were implemented with strong accessibility and production discipline.”</p>
+            <div class="who">
+              <img loading="lazy" src="assets/images/avatar-3.jpg" alt="Reviewer avatar" width="56" height="56" />
+              <div>
+                <div class="name">Design Systems</div>
+                <div class="role">Senior UX Engineer</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button class="icon-btn" type="button" id="tNext" aria-label="Next testimonial">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section id="github" class="section" aria-label="GitHub">
+      <div class="section-head">
+        <h2 class="section-title reveal">GitHub</h2>
+        <p class="section-sub reveal">Live repositories and contribution highlights (with safe fallback if API limits).</p>
+      </div>
+
+      <div class="container github-wrap">
+        <aside class="glass-card reveal github-stats" aria-label="GitHub stats">
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="github-header">
+            <div class="github-avatar">
+              <img loading="lazy" id="ghAvatar" src="assets/images/github-avatar-placeholder.png" alt="GitHub avatar" width="72" height="72" />
+            </div>
+            <div>
+              <div class="github-handle" id="ghHandle">@yourusername</div>
+              <div class="github-meta">
+                <span id="ghName">Dennis Ochieng</span>
+                <span class="dot-sep" aria-hidden="true">•</span>
+                <span id="ghBio">Building premium engineering.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="github-metrics">
+            <div class="metric">
+              <div class="metric-value" id="ghRepos">0</div>
+              <div class="metric-label">Repositories</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" id="ghFollowers">0</div>
+              <div class="metric-label">Followers</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" id="ghStars">0</div>
+              <div class="metric-label">Total Stars</div>
+            </div>
+          </div>
+
+          <div class="github-language" aria-label="Top languages">
+            <div class="lang-head">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span>Top Languages</span>
+            </div>
+            <div class="lang-list" id="ghLanguages"></div>
+          </div>
+        </aside>
+
+        <div class="glass-card reveal github-projects" aria-label="Repositories">
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="github-toolbar">
+            <h3 class="muted-title">Repositories</h3>
+            <div class="github-toolbar-actions">
+              <a class="btn btn--small btn--ghost" href="https://github.com/jamell47" target="_blank" rel="noreferrer noopener">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Profile
+              </a>
+            </div>
+          </div>
+
+          <div class="repo-list" id="repoList" role="list"></div>
+
+          <div class="repo-footer">
+            <p class="muted">Tip: update `GITHUB_USERNAME` in script.js to connect your real profile.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-contact" aria-label="Contact">
+      <div class="container contact-grid">
+        <div class="contact-left reveal">
+          <div class="section-head section-head--left">
+            <h2 class="section-title">Let's Build Something Incredible</h2>
+            <p class="section-sub">Send a message and I’ll respond with clarity, timelines, and next steps.</p>
+          </div>
+
+          <div class="contact-quick reveal" role="list" aria-label="Contact options">
+            <a class="contact-tile" href="mailto:dennislasty945@gmail.com" role="listitem" aria-label="Email dennislasty945@gmail.com">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <div>
+                <div class="tile-title">Email</div>
+                <div class="tile-sub">dennislasty945@gmail.com</div>
+              </div>
+            </a>
+            <a class="contact-tile" href="https://wa.me/254116144095" target="_blank" rel="noreferrer noopener" role="listitem" aria-label="WhatsApp +254116144095">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              <div>
+                <div class="tile-title">WhatsApp</div>
+                <div class="tile-sub">+254116144095</div>
+              </div>
+            </a>
+            <a class="contact-tile" href="tel:0116144095" role="listitem" aria-label="Call 0116144095">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              <div>
+                <div class="tile-title">Phone</div>
+                <div class="tile-sub">0116144095</div>
+              </div>
+            </a>
+            <a class="contact-tile" href="https://github.com/jamell47" target="_blank" rel="noreferrer noopener" role="listitem">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <div>
+                <div class="tile-title">GitHub</div>
+                <div class="tile-sub">yourusername</div>
+              </div>
+            </a>
+            <a class="contact-tile" href="https://linkedin.com/in/yourusername" target="_blank" rel="noreferrer noopener" role="listitem">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              <div>
+                <div class="tile-title">LinkedIn</div>
+                <div class="tile-sub">yourusername</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="social-row" aria-label="Social icons">
+            <a class="social-icon" href="https://Github" aria-label="GitHub" target="_blank" rel="noreferrer noopener"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a class="social-icon" href="#" aria-label="LinkedIn" target="_blank" rel="noreferrer noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+            <a class="social-icon" href="#" aria-label="X" target="_blank" rel="noreferrer noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a class="social-icon" href="mailto:dennislasty945@gmail.com" aria-label="Email dennislasty945@gmail.com"><i class="fa-solid fa-at" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card reveal" id="contactForm" aria-label="Contact form" novalidate>
+          <div class="card-border" aria-hidden="true"></div>
+          <div class="form-head">
+            <h3><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Contact</h3>
+            <p class="muted">This form validates on-device. </p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required minlength="2" />
+              <div class="error" role="alert" aria-live="polite"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+              <div class="error" role="alert" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" required minlength="3" />
+            <div class="error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="7" required minlength="10"></textarea>
+            <div class="error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <div class="form-actions">
+            <button class="submit-btn btn btn--glow btn--ripple" type="submit">
+              <span class="submit-text">Send Message</span>
+              <span class="submit-spinner" aria-hidden="true"></span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <div class="form-footnote muted" id="formStatus" role="status" aria-live="polite"></div>
+          </div>
+
+          <input type="hidden" name="_timestamp" id="timestamp" />
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-glow" aria-hidden="true"></div>
+      <div class="container footer-grid">
+        <div class="footer-left">
+          <div class="footer-brand">
+            Dennis<span>.</span>
+          </div>
+          <p class="muted">Designed & engineered with performance-first craft.</p>
+        </div>
+
+        <div class="footer-right">
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer-copy muted">© <span id="year">2026</span> Dennis Ochieng. All rights reserved.</div>
+        </div>
+      </div>
+
+      <a class="back-top" href="#home" aria-label="Back to top">
+        <span class="back-top-icon" aria-hidden="true"><i class="fa-solid fa-arrow-up"></i></span>
+      </a>
+
+      <div class="footer-progress" aria-hidden="true"></div>
+    </footer>
+  </main>
+
+  <!-- External libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.19/lenis.min.js" defer></script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
